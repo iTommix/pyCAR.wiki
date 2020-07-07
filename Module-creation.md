@@ -1,6 +1,6 @@
 With the new Codebase of pyCAR you can develope own modules to extend pyCAR.
 
-This Wiki explains how to do it, and what is necessary.
+This Wiki explains how to do it, and what is necessary. There is also a Example module in the modulesfolder. 
 
 ### 1. The Module-Folder
 
