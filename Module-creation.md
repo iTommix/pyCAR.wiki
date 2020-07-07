@@ -16,7 +16,7 @@ If you want a background image for your module, add a file named **skin.png** wi
 
 The Gui can be created with Qt-Designer. You can download the Designer from [here](https://build-system.fman.io/qt-designer-download)
 
-The Gui contains pages as QWidget-Elements. Each module must have at least 1 Page. If you planned a module with several stages (like the mp3-module), add a page for each stage. Name the pages as page1, page2, page3 and so on.
+The Gui contains pages as QWidget-Elements with the size of 700x480 pixels. Each module must have at least 1 Page. If you planned a module with several stages (like the mp3-module), add a page for each stage. Name the pages as page1, page2, page3 and so on.
 
 The first page (page1) will be called when the button for your module on the mainscreen is pressed.
 
