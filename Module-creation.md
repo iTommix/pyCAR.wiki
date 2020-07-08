@@ -12,7 +12,7 @@ There **must** be 3 files in the module folder:
 
 If you want a background image for your module, add a file named **skin.png** with the size of 700x480 pixels.
 
-### 1. The Gui
+### 2. The Gui
 
 The Gui can be created with Qt-Designer. You can download the Designer from [here](https://build-system.fman.io/qt-designer-download)
 
