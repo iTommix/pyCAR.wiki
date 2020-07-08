@@ -56,7 +56,7 @@ Your Code for the module to work looks like this:
 
 What happen on module loading?
 
-1. The configuration for your module will be read (see below)
+1. The configuration for your module will be read ([see below](https://github.com/iTommix/pyCAR/wiki/Module-creation#6-module-configuration))
 2. An instance of your module will be created
 3. Your GUI will be assigned to your module
 4. If you have a Skin, this will be also assigned to your module
