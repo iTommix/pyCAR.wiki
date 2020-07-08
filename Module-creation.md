@@ -20,3 +20,7 @@ The Gui contains pages as QWidget-Elements with the size of 700x480 pixels. Each
 
 The first page (page1) will be called when the button for your module on the mainscreen is pressed.
 
+### 3. module.py
+
+Your Code for the module to work looks like this:
+
