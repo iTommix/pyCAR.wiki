@@ -74,3 +74,22 @@ If you have more than one page you can access them with
 
 `self.stack.setCurrentIndex(pagenumber)`
 
+You **must** have at least one method in your module. It's mandatory:
+
+`def loaded(self):`
+
+This method will be called if your module is completeley loaded and ready. You should not access any objects from your Gui in the `__init__` method, because at this point your Gui isn't populated.
+
+The other methods are usefull, depending of what your module does:
+
+`def focus(self):`
+
+This will be called if you press your button on the mainscreen to tell your module it got the focus now.
+
+`def play(self):`
+
+If module offer some music to play or similar and it should be started immediately after your button on the mainscreen is pressed, add this method and start here your player.
+
+`def stop(self):`
+
+In case you add the **play** method because you play some music or similar, you should add this method as well. This will be called if another module is selected and also got a play method. In this case your player should stop playing here.
