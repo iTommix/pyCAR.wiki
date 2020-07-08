@@ -117,3 +117,23 @@ There are also methods related to a connected cellphone to call:
 Returns the MAC-Address of the phone or False if there isn't one
 
 For other methods refer the module bluez.py located in the system folder.
+
+### 5. Gui Tweaking
+
+If you have labels in your Gui, sometimes the text in it is bigger than the label itself. In this case your text looks not pretty. You can use `QTLabel` instead of `QLabel` in you Gui. Your text will be cutted on the right and three points will be added:
+
+`This is a very long text to display and it won ...`
+
+To use this open you gui.ui file, and at the end before `<resources/>` add this:
+
+```
+<customwidgets>
+  <customwidget>
+    <class>QTLabel</class>
+    <extends>QLabel</extends>
+    <header>QTWidgets</header>
+  </customwidget>
+</customwidgets>
+```
+
+Then you can replace every `<widget class="QLabel"` with `<widget class="QTLabel"`
