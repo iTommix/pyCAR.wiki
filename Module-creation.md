@@ -137,3 +137,32 @@ To use this open you gui.ui file in a texteditor, and at the end before `<resour
 ```
 
 Then you can replace every `<widget class="QLabel"` with `<widget class="QTLabel"`
+
+### 6. Module configuration
+
+To make your module working, you have to add it to config.xml located in the system folder.
+
+```
+<?xml version="1.0" encoding="UTF-8" ?>
+<pyCAR>
+  <modules>
+       ...
+  </modules>
+  <volume>{"mute":0,"balance":0,"volume":30}</volume>
+</pyCAR>
+```
+Inside the `<modules>` Tags insert the configuration for your module. As an example look at the so named module:
+
+`<module name="example" label="Example" enabled="1" order="7" pages="2">{}</module>`
+
+name    : The name and folder of your module
+label   : The title on the mainscreen under your icon
+enabled : Should the module be loaded or not
+order   : The order of the module on the mainscreen
+pages   : How many pages are in your Gui
+
+Between your `<module>` Tags define the configuration for your module. This will be assigned on load to your module as a dict `self.settings`. The configuration is in json notation `{}`, for example:
+
+`{"volume": 36, "lastPage": 1}`
+
+All settings from your module will be stored in the config.xml if you exit pyCAR (on reboot or quit).
