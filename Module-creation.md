@@ -93,3 +93,17 @@ If module offer some music to play or similar and it should be started immediate
 `def stop(self):`
 
 In case you add the **play** method because you play some music or similar, you should add this method as well. This will be called if another module is selected and also got a play method. In this case your player should stop playing here.
+
+### 4. Access methods from pyCAR
+
+`self.parent.setInfo(artist, title)`
+
+This mirror the Artist and Title of the music is playing to the mainscreen.
+
+There are also methods related to a connected cellphone to call:
+
+`self.parent.mobile.getConnectedDevice()`
+
+Returns the MAC-Address of the phone or False if there isn't one
+
+For other methods refer the module bluez.py located in the system folder.
