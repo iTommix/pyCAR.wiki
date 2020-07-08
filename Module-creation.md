@@ -100,6 +100,16 @@ In case you add the **play** method because you play some music or similar, you 
 
 This mirror the Artist and Title of the music is playing to the mainscreen.
 
+`self.parent.stopPlayer()`
+
+This force another module to stop playing music. If your module itself is a music player, you dont need to call this in the `focus()` or `play()` methods, because pyCAR do it for you. A module that using this is the phone if a call comes in.
+
+`self.parent.resume()`
+
+If your module forced an other one to stop the music, you can call this to resume play.
+
+
+
 There are also methods related to a connected cellphone to call:
 
 `self.parent.mobile.getConnectedDevice()`
