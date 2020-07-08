@@ -124,7 +124,7 @@ If you have labels in your Gui, sometimes the text in it is bigger than the labe
 
 `This is a very long text to display and it won ...`
 
-To use this open you gui.ui file, and at the end before `<resources/>` add this:
+To use this open you gui.ui file in a texteditor, and at the end before `<resources/>` add this:
 
 ```
 <customwidgets>
