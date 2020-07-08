@@ -24,3 +24,53 @@ The first page (page1) will be called when the button for your module on the mai
 
 Your Code for the module to work looks like this:
 
+
+
+    from PyQt4 import QtGui
+    class example(QtGui.QMainWindow):
+    
+    	def __init__(self, parent=None, settings=None):
+    		QtGui.QWidget.__init__(self, parent)
+    
+    	def loaded(self):
+        ...
+    
+    	def focus(self):
+        ...
+    
+    	def play(self):
+        ...
+    
+    	def stop(self):
+        ...
+        
+    def main():
+        app = QtGui.QApplication(sys.argv)
+        form = example()
+        form.show()
+        sys.exit(app.exec_())
+        
+    if __name__ == "__main__":
+        main()
+
+
+What happen on module loading?
+
+1. The configuration for your module will be read (see below)
+2. An instance of your module will be created
+3. Your GUI will be assigned to your module
+4. If you have a Skin, this will be also assigned to your module
+5. The settings for your module and pyCAR itself will be assigned to your module
+
+Your settings are accessible as a dict with
+
+`self.settings`
+
+while methods of pyCAR are accessible with
+
+`self.parent`
+
+If you have more than one page you can access them with
+
+`self.stack.setCurrentIndex(pagenumber)`
+
