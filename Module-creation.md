@@ -155,11 +155,11 @@ Inside the `<modules>` Tags insert the configuration for your module. As an exam
 
 `<module name="example" label="Example" enabled="1" order="7" pages="2">{}</module>`
 
-name    : The name and folder of your module
-label   : The title on the mainscreen under your icon
-enabled : Should the module be loaded or not
-order   : The order of the module on the mainscreen
-pages   : How many pages are in your Gui
+* name    : The name and folder of your module
+* label   : The title on the mainscreen under your icon
+* enabled : Should the module be loaded or not
+* order   : The order of the module on the mainscreen
+* pages   : How many pages are in your Gui
 
 Between your `<module>` Tags define the configuration for your module. This will be assigned on load to your module as a dict `self.settings`. The configuration is in json notation `{}`, for example:
 
