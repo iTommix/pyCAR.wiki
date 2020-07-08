@@ -88,7 +88,7 @@ This will be called if you press your button on the mainscreen to tell your modu
 
 `def play(self):`
 
-If module offer some music to play or similar and it should be started immediately after your button on the mainscreen is pressed, add this method and start here your player.
+If your module offer some music to play or similar and it should be started immediately after your button on the mainscreen is pressed, add this method and start here your player. Because the volume for every module which is playing music is unique. That means if you press volume up or down, it set the volume for the module actually playing (not global). In this case your configuration should have its own volume defined ([see below](https://github.com/iTommix/pyCAR/wiki/Module-creation/_edit#6-module-configuration)).
 
 `def stop(self):`
 
