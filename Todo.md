@@ -1,0 +1,8 @@
+Of course, pyCAR is a never ending story in development, so dont be surprised about major changes in this project.
+
+Here i will notice some milestones to be reached in future:
+
+* Pairing of bluetooth devices is too easy, just connect from the phone and it works (tested with iPhone). But there must be an authorization to pair!
+* Switching to Qt5
+* Bluetooth PAN for using Networking over paired device (for Web-Radio usefull)
+* ...
