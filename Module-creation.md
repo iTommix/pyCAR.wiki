@@ -106,7 +106,7 @@ There are also methods related to a connected cellphone to call:
 
 Returns the MAC-Address of the phone or False if there isn't one
 
-For other methods refer the module bluez.py located in the system folder.
+For other methods refer the module mobile.py located in the system folder.
 
 ### 5. Gui Tweaking
 
