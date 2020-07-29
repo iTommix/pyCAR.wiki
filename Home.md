@@ -10,3 +10,4 @@ _2020-07-29:_
 * Module "setup" partly recoded (not finished yet)
 * use of navit from the official repository
 * use of puslectl instead of alsa
+* pulseaudio Equalizer added in the "setup" module 
