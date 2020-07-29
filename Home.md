@@ -11,3 +11,4 @@ _2020-07-29:_
 * use of navit from the official repository
 * use of puslectl instead of alsa
 * pulseaudio Equalizer added in the "setup" module 
+* Add/Remove modules directly in the "setup" module on the fly
