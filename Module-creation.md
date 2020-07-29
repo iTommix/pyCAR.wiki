@@ -43,22 +43,14 @@ Your Code for the module to work looks like this:
     
     	def stop(self):
         ...
-        
-    def main():
-        app = QtGui.QApplication(sys.argv)
-        form = example()
-        form.show()
-        sys.exit(app.exec_())
-        
-    if __name__ == "__main__":
-        main()
+ 
 
 
 What happen on module loading?
 
 1. The configuration for your module will be read ([see below](https://github.com/iTommix/pyCAR/wiki/Module-creation#6-module-configuration))
 2. An instance of your module will be created
-3. Your GUI will be assigned to your module
+3. Your GUI will be assigned to your module. If you have more than one pages, a back button will be assigned to the pages, too.
 4. If you have a Skin, this will be also assigned to your module
 5. The settings for your module and pyCAR itself will be assigned to your module
 
@@ -72,7 +64,7 @@ while methods of pyCAR are accessible with
 
 If you have more than one page you can access them with
 
-`self.stack.setCurrentIndex(pagenumber)`
+`self.parent.setPage(self.stack, pagenumber)`
 
 You **must** have at least one method in your module. It's mandatory:
 
@@ -107,8 +99,6 @@ This force another module to stop playing music. If your module itself is a musi
 `self.parent.resume()`
 
 If your module forced an other one to stop the music, you can call this to resume play.
-
-
 
 There are also methods related to a connected cellphone to call:
 
@@ -148,21 +138,65 @@ To make your module working, you have to add it to config.xml located in the sys
   <modules>
        ...
   </modules>
-  <volume>{"mute":0,"balance":0,"volume":30}</volume>
+  <pulseaudio>{"balance": 0, "fader": 0, "card": 0, "profile": "Stereo-Ausgabe + Stereo-Eingabe", "port": "Headphones", "alsa": "Headphone"}</pulseaudio>
 </pyCAR>
 ```
 Inside the `<modules>` Tags insert the configuration for your module. As an example look at the so named module:
 
-`<module name="example" label="Example" enabled="1" order="7" pages="2">{}</module>`
+`<module description="An example how to make modules for pyCAR" name="example" label="Example" enabled="1" order="7" pages="2">{}</module>`
 
 * name    : The name and folder of your module
 * label   : The title on the mainscreen under your icon
 * enabled : Should the module be loaded or not
 * order   : The order of the module on the mainscreen
 * pages   : How many pages are in your Gui
+* description : What your module do ;)
 
 Between your `<module>` Tags define the configuration for your module. This will be assigned on load to your module as a dict `self.settings`. The configuration is in json notation `{}`, for example:
 
-`{"volume": 36, "lastPage": 1}`
+`{"volume": {"property": "application.name", "identyfier": "MPlayer", "value": 20}, "lastPage": 1}`
+
+### About Volume:
+
+Pulseaudio handles inputs as "sink inputs" that are streams. To make sure the volume for your player/stream will be changed, we need to know how to identify your stream. There are many ways to identify them, so your configuration should hold these parameters. Let's see how the mp3-module handle it:
+
+While your player is playing run this `pactl list sink-inputs` on the commandline. In case of the mp3-module which uses MPlayer it looks like
+
+`Ziel-Eingabe #1
+
+	Treiber: protocol-native.c
+	Besitzer-Modul: 3
+	Client: 3
+	Ziel: 1
+	Abtastwert-Angabe: s16le 2ch 44100Hz
+	Kanalzuordnung: front-left,front-right
+	Format: pcm, format.sample_format = "\"s16le\""  format.rate = "44100"  format.channels = "2"  format.channel_map = "\"front-left,front-right\""
+	Unterbrochen: nein
+	Stumm: nein
+	Lautstärke: front-left: 13107 /  20% / -41,94 dB,   front-right: 13107 /  20% / -41,94 dB
+	        Verteilung 0,00
+	Pufferlatenz: 402811 usec
+	Ziel-Latenz: 103110 usec
+	Resample-Methode: copy
+	Eigenschaften:
+		media.name = "15 We Are What We Are [Mix Cut] (Original Mix).mp3"
+		application.name = "MPlayer"
+		native-protocol.peer = "UNIX socket client"
+		native-protocol.version = "32"
+		application.process.id = "748"
+		application.process.user = "pi"
+		application.process.host = "pyCAR"
+		application.process.binary = "mplayer"
+		application.language = "C"
+		window.x11.display = ":0"
+		application.process.machine_id = "e99d0b5544b347d4994934214cbc2113"
+		application.process.session_id = "c1"
+		module-stream-restore.id = "sink-input-by-application-name:MPlayer"`
+
+As you can see, we identify the mp3-module on **application.name** with it's value **MPlayer**. So, in your configuration this should be set for volume:
+
+* property   : application.name
+* identyfier : MPlayer
+* value : The value of volume
 
 All settings from your module will be stored in the config.xml if you exit pyCAR (on reboot or quit).
