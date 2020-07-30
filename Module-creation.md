@@ -199,4 +199,6 @@ As you can see, we identify the mp3-module on **application.name** with it's val
 * identyfier : MPlayer
 * value : The value of volume
 
+A better idea is to use **application.process.id** if your module isn't the only one who use an mplayer?
+
 All settings from your module will be stored in the config.xml if you exit pyCAR (on reboot or quit).
