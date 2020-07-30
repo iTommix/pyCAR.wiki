@@ -4,6 +4,12 @@ If you want a part of this project and have knowledge about python and linux wri
 
 ### Changelog:
 
+_2020-07-30:_
+
+* Module "setup" can handle soundcards now
+* pulsecontroller works now as expected: Sets all sinks correctly
+* Some modification on start.sh. One step forward to make this script superfluous
+
 _2020-07-29:_
 
 * Installscript prepared for headless install
