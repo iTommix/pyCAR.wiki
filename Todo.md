@@ -10,4 +10,5 @@ Here i will notice some milestones to be reached in future:
 * Install depencies of modules (should be noticed in config.xml)
 * Check how many MAX9744 are installed
 * Localization
+* Better identifying of playing input sinks from pulseaudio (maybe pid or something else)
 * ...
