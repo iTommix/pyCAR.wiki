@@ -9,4 +9,5 @@ Here i will notice some milestones to be reached in future:
 * Use threading
 * Install depencies of modules (should be noticed in config.xml)
 * Check how many MAX9744 are installed
+* Localization
 * ...
