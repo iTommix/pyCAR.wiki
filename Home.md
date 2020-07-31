@@ -1,6 +1,6 @@
 Welcome to the pyCAR wiki! 
 
-If you want a part of this project and have knowledge about python and linux write me at tommix68 on googlemail.com. You know where the @ have to go ;)
+If you want to take part in this project and if your are knowledgeable in python and linux write to me at tommix68 on googlemail.com. You know where to put the @ ;)
 
 ### Changelog:
 
