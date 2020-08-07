@@ -46,6 +46,9 @@ Your Code for the module to work looks like this:
     
     	def stop(self):
         ...
+
+    	def unload(self):
+        ...
  
 
 
@@ -92,6 +95,10 @@ Suppose your module offers to play music and you want it to start right after af
 `def stop(self):`
 
 In case you add the **play** method because you play some music or the like, you should add this method as well. This will be called if another module is selected and also got a play method. In this case your player should stop playing here.
+
+`def unload(self):`
+
+This will be called if you quit pyCAR.
 
 ### 4. Access methods from pyCAR
 
