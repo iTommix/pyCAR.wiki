@@ -79,7 +79,7 @@ There are useful methods that are called by the main program if implemented in y
 
 `def ready(self):`
 
-This is called when the system has loaded all modules. For example, if you need values ​​from the setup module, you should only access them here, as your module may have been loaded earlier as a setup module.
+This is called when the system has loaded all modules. For example, if you need values ​​from settings of the setup module, you should only access them here, as your module may have been loaded earlier as a setup module.
 
 `def focus(self):`
 
