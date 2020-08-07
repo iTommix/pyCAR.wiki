@@ -26,15 +26,18 @@ Your Code for the module to work looks like this:
 
 
 
-    from PyQt4 import QtGui
-    class example(QtGui.QMainWindow):
+    from PyQt5 import QtWidgets, QtGui
+    class example(QtWidgets.QMainWindow):
     
     	def __init__(self, parent=None, settings=None):
-    		QtGui.QWidget.__init__(self, parent)
+    		QtWidgets.QWidget.__init__(self, parent)
     
     	def loaded(self):
         ...
-    
+
+    	def ready(self):
+        ...
+
     	def focus(self):
         ...
     
@@ -72,7 +75,11 @@ You **must** have at least one method in your module. It's mandatory:
 
 This method will be called if your module is completeley loaded and ready. You should not access any objects from your Gui in the `__init__` method, because at this point your Gui isn't populated.
 
-The other methods are usefull, depending of what your module does:
+There are useful methods that are called by the main program if implemented in your module.
+
+`def ready(self):`
+
+This is called when the system has loaded all modules. For example, if you need values ​​from the setup module, you should only access them here, as your module may have been loaded earlier as a setup module.
 
 `def focus(self):`
 
@@ -80,41 +87,41 @@ This will be called if you press your button on the mainscreen to tell your modu
 
 `def play(self):`
 
-If your module offer some music to play or similar and it should be started immediately after your button on the mainscreen is pressed, add this method and start here your player. Because the volume for every module which is playing music is unique. That means if you press volume up or down, it set the volume for the module actually playing (not global). In this case your configuration should have its own volume defined ([see below](https://github.com/iTommix/pyCAR/wiki/Module-creation/_edit#6-module-configuration)).
+Suppose your module offers to play music and you want it to start right after after you press the button in the mainscreen, add this method and start the player from here. The volume for each module playing music is unique. When you toggle the volume, the volume will be set for the module playing (not globally). For this reason, your configuration is to define the desired volume itself  ([see below](https://github.com/iTommix/pyCAR/wiki/Module-creation/_edit#6-module-configuration)).
 
 `def stop(self):`
 
-In case you add the **play** method because you play some music or similar, you should add this method as well. This will be called if another module is selected and also got a play method. In this case your player should stop playing here.
+In case you add the **play** method because you play some music or the like, you should add this method as well. This will be called if another module is selected and also got a play method. In this case your player should stop playing here.
 
 ### 4. Access methods from pyCAR
 
 `self.parent.setInfo(artist, title)`
 
-This mirror the Artist and Title of the music is playing to the mainscreen.
+This method will display the artist and title of the piece playing in the mainscreen
 
 `self.parent.stopPlayer()`
 
-This force another module to stop playing music. If your module itself is a music player, you dont need to call this in the `focus()` or `play()` methods, because pyCAR do it for you. A module that using this is the phone if a call comes in.
+This will force any other module to stop playing music. If your module itself is a music player, you dont need to call this in the `focus()` or `play()` methods, because pyCAR do it for you. A module that using this is the phone if a call comes in.
 
 `self.parent.resume()`
 
-If your module forced an other one to stop the music, you can call this to resume play.
+In case your module prompts any other module to stop the music, you can call this to resume.
 
 There are also methods related to a connected cellphone to call:
 
 `self.parent.mobile.getConnectedDevice()`
 
-Returns the MAC-Address of the phone or False if there isn't one
+Returns the MAC-Address of the phone or False if there is none.
 
 For other methods refer the module mobile.py located in the system folder.
 
 ### 5. Gui Tweaking
 
-If you have labels in your Gui, sometimes the text in it is bigger than the label itself. In this case your text looks not pretty. You can use `QTLabel` instead of `QLabel` in you Gui. Your text will be cutted on the right and three points will be added:
+Texts desired for labels in your Gui may exceed the space available in the given labels, making the letters look awkward. When you choose QTLabel rather than QLabel, text will be cut on the right and three points will be added:
 
 `This is a very long text to display and it won ...`
 
-To use this open you gui.ui file in a texteditor, and at the end before `<resources/>` add this:
+In order to use QTLabel, open you gui.ui file in a texteditor, and at the end prior to the tag <resources/> add:
 
 ```
 <customwidgets>
@@ -158,7 +165,7 @@ Between your `<module>` Tags define the configuration for your module. This will
 
 ### About Volume:
 
-Pulseaudio handles inputs as "sink inputs" that are streams. To make sure the volume for your player/stream will be changed, we need to know how to identify your stream. There are many ways to identify them, so your configuration should hold these parameters. Let's see how the mp3-module handle it:
+Pulseaudio handles inputs as "sink inputs" which in turn are streams. In order to change the volume of your player/stream, the stream in question needs to be addressed. There are many ways to identify a stream, yet your configuration will need the parameters. Let us have a look into how the mp3-module handles it:
 
 While your player is playing run this `pactl list sink-inputs` on the commandline. In case of the mp3-module which uses MPlayer it looks like
 
@@ -193,12 +200,12 @@ While your player is playing run this `pactl list sink-inputs` on the commandlin
 		application.process.session_id = "c1"
 		module-stream-restore.id = "sink-input-by-application-name:MPlayer"`
 
-As you can see, we identify the mp3-module on **application.name** with it's value **MPlayer**. So, in your configuration this should be set for volume:
+As you will easily see, the mp3-module is identified by **application.name** through the value **MPlayer**. So, in your configuration the following should be set for volume:
 
 * property   : application.name
 * identyfier : MPlayer
 * value : The value of volume
 
-A better idea is to use **application.process.id** if your module isn't the only one who use an mplayer?
+(Thought: A better idea is to use **application.process.id** if your module isn't the only one who use an mplayer?)
 
 All settings from your module will be stored in the config.xml if you exit pyCAR (on reboot or quit).
