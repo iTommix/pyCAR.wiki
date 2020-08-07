@@ -1,1 +1,1 @@
-[[/install/screenshots/main.png]]
+[[https://github.com/iTommix/pyCAR/install/screenshots/main.png]]
