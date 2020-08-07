@@ -1,0 +1,1 @@
+[[/install/screenshots/main.png]]
