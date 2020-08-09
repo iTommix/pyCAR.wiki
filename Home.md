@@ -4,6 +4,12 @@ If you want to take part in this project and if your are knowledgeable in python
 
 ### Changelog:
 
+_2020-08-09:_
+
+* Switch from Qt4 to Qt5
+* New installer
+* Some improvements in some modules 
+
 _2020-07-30:_
 
 * Module "setup" can handle soundcards now
