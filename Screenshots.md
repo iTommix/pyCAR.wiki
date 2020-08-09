@@ -16,7 +16,7 @@ Bluetooth player (a2dp)
 
 Phone
 
-[[https://github.com/iTommix/pyCAR/blob/master/install/screenshots/phone1.png]]
+[[https://github.com/iTommix/pyCAR/blob/master/install/screenshots/phone.png]]
 
 Navigation
 
