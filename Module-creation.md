@@ -78,7 +78,7 @@ You **must** have at least one method in your module. It's mandatory:
 
 This method will be called if your module is completeley loaded and ready. You should not access any objects from your Gui in the `__init__` method, because at this point your Gui isn't populated.
 
-There are useful methods that are called by the main program if implemented in your module.
+There are useful methods that are called by the main program if implemented in your module:
 
 `def ready(self):`
 
