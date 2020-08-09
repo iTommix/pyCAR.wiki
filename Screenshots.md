@@ -21,3 +21,7 @@ Phone
 Navigation
 
 [[https://github.com/iTommix/pyCAR/blob/master/install/screenshots/navit.png]]
+
+Setup
+
+[[https://github.com/iTommix/pyCAR/blob/master/install/screenshots/setup.png]]
